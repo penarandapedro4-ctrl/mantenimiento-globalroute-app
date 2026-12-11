@@ -1,24 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GlobalRoute Cloud</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlobalRoute Cloud - Panel de rutas</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>GlobalRoute Cloud</h1>
-    <p>Panel de control y mantenimiento de rutas</p>
+    <p>Panel de control y mantenimiento de rutas · GlobalExpress Logistics S.A.S.</p>
+    <p class="simulado">Prototipo académico: todas las rutas y conductores son datos simulados.</p>
   </header>
+
   <main>
-    <section aria-label="Estado de mantenimiento">
-      <h2>Estado del servicio</h2>
-      <p>Base inicial del proyecto activa en entorno de desarrollo.</p>
+    <section aria-labelledby="titulo-estado">
+      <h2 id="titulo-estado">Estado del servicio</h2>
+      <p id="estado-servicio" class="estado" role="status">Cargando…</p>
     </section>
-<section id="hu-04">
-      <h2>Validacion operativa</h2>
-      <p>HU-04: validacion de ruta y estado operativo activa.</p>
+
+    <section id="hu-04" aria-labelledby="titulo-validacion">
+      <h2 id="titulo-validacion">Validación operativa del turno</h2>
+      <div id="resumen" class="resumen"></div>
+    </section>
+
+    <section aria-labelledby="titulo-rutas">
+      <h2 id="titulo-rutas">Estado de rutas</h2>
+      <div class="filtros">
+        <label for="filtro-estado">Mostrar</label>
+        <select id="filtro-estado">
+          <option value="todas">Todas</option>
+          <option value="incidencia">Con incidencia</option>
+          <option value="retrasada">Retrasadas</option>
+          <option value="en-curso">En curso</option>
+          <option value="completada">Completadas</option>
+        </select>
+        <span id="conteo"></span>
+      </div>
+      <ul id="lista-rutas" class="lista-rutas"></ul>
+    </section>
+
+    <section aria-labelledby="titulo-cierre">
+      <h2 id="titulo-cierre">Cierre de la revisión</h2>
+      <form id="form-cierre">
+        <label for="responsable">Responsable de calidad</label>
+        <input id="responsable" autocomplete="name" placeholder="Nombre">
+        <button type="submit">Registrar cierre</button>
+        <span id="mensaje-cierre" role="status"></span>
+      </form>
+      <ul id="lista-bitacora" class="bitacora"></ul>
     </section>
   </main>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
