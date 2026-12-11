@@ -2,3 +2,15 @@ body {
   font-family: Arial, sans-serif;
   margin: 24px;
 }
+
+header, main, section {
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 12px;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+}
